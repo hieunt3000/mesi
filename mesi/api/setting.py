@@ -31,6 +31,7 @@ def get_token():
 
     settings.access_token = content.get("accessToken")
     settings.refresh_token = content.get("refreshToken")
+    settings.last_connect = frappe.utils.now()
 
     settings.save(ignore_permissions=True)
 
@@ -42,18 +43,35 @@ def get_token():
         "access_token": content.get("accessToken")
     }
 @frappe.whitelist()
-def test_connection():
+def test_connect():
+    try:        
+        settings = frappe.get_single("MES Setting")
+        base_url = (settings.mes_url or "").strip().rstrip("/")
 
-    settings = frappe.get_single("Mes Setting")
+        if not base_url:
+            return {
+                "ok": False,
+                "error": "Chưa cấu hình MES URL trong MES Setting."
+            }
 
-    headers = {
-        "Authorization":
-        f"Bearer {settings.get_password('access_token')}"
-    }
+        token = settings.get_password("access_token") or ""
+        headers = {}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
 
-    r = requests.get(
-        f"{settings.mes_url}/health",
-        headers=headers
-    )
+        url = f"{base_url}/health"
+        r = requests.get(url, headers=headers, timeout=10)
 
-    return r.json()
+        return {
+            "ok": r.ok,
+            "status_code": r.status_code,
+            "url": url,
+            "body": r.text
+        }
+
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "MES Test Connection Error")
+        return {
+            "ok": False,
+            "error": str(e)
+        }

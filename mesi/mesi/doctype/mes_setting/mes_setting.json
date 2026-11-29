@@ -14,12 +14,12 @@
   "refresh_token",
   "last_connect",
   "section_break_dbly",
-  "test_connect",
+  "connection",
   "column_break_vqks",
-  "get_connection",
   "column_break_uzdy",
   "column_break_gtul",
-  "column_break_cdke"
+  "column_break_cdke",
+  "test_connect"
  ],
  "fields": [
   {
@@ -53,11 +53,6 @@
   {
    "fieldname": "column_break_uzdy",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "get_connection",
-   "fieldtype": "Button",
-   "label": "Get Connection"
   },
   {
    "fieldname": "account",
@@ -94,13 +89,18 @@
   {
    "fieldname": "column_break_cdke",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "connection",
+   "fieldtype": "Button",
+   "label": "Connection"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-25 09:22:51.955486",
+ "modified": "2026-11-25 23:17:36.841150",
  "modified_by": "Administrator",
  "module": "Mesi",
  "name": "Mes Setting",
